@@ -16,7 +16,7 @@ spring:
               predicates:
                 - Path=/api/customers/**
               filters:
-                - AddResponseHeader=X-Served-By, api-gateway
+                - AddResponseHeader=X-Served-By, api-gateway-v2
 
 management:
   endpoint:
