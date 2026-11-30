@@ -4,8 +4,24 @@ server:
 spring:
   cloud:
     openfeign:
+      circuitbreaker:
+        enabled: true
+        alphanumeric-ids:
+          enabled: true
+        group:
+          enabled: true
       client:
         config:
           event-service:
             connect-timeout: 2000
             read-timeout: 3000
+
+ticketflow:
+  resilience:
+    event-service:
+      sliding-window-size: 10
+      minimum-number-of-calls: 5
+      failure-rate-threshold: 50
+      wait-in-open-state: 10s
+      permitted-calls-in-half-open-state: 3
+      time-limit: 4s
